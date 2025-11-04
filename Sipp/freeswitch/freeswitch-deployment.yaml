@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freeswitch
+  labels:
+    app: freeswitch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: freeswitch
+  template:
+    metadata:
+      labels:
+        app: freeswitch
+      annotations:
+        k8s.v1.cni.cncf.io/networks: macvlan-multus-fs-net
+    spec:
+      containers:
+        - name: freeswitch
+          image: rajanfac/freeswitchv5:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5060   # SIP
+            - containerPort: 5080   # Optional SIP port
+            - containerPort: 8021   # Event Socket
+            - containerPort: 7443   # Websocket
